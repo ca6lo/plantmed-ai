@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: plantmed-ai
+    env: python
+    # Tells Render exactly how to build your app
+    buildCommand: pip install -r requirements.txt
+    # Tells Render exactly how to route traffic securely to Streamlit
+    startCommand: streamlit run app.py --server.port $PORT
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12
+      # The API key must be inserted manually via the Render Dashboard for security!
+      - key: PLANTNET_API_KEY
+        sync: false
